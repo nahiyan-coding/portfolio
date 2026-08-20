@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabbi Al Nahiyan — Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEFF1;
+    --paper-raised:#F6F7F8;
+    --ink:#10161F;
+    --panel:#1B2A4A;
+    --panel-2:#233658;
+    --gold:#C89A3E;
+    --slate:#5C6773;
+    --line:rgba(16,22,31,0.14);
+    --line-on-panel:rgba(255,255,255,0.16);
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--panel);}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(236,239,241,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.06em;
+    font-weight:600; color:var(--panel);
+  }
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-size:13px; text-decoration:none; color:var(--slate);
+    font-weight:500; letter-spacing:0.02em;
+    padding-bottom:4px; border-bottom:1px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .nav-links a:hover{color:var(--ink); border-color:var(--gold);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed; top:56px; left:0; right:0; bottom:0;
+      background:var(--paper); flex-direction:column; gap:0;
+      padding:8px 28px 28px;
+      transform:translateY(-8px);
+      opacity:0; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .nav-links.open{opacity:1; pointer-events:auto; transform:translateY(0);}
+    .nav-links a{display:block; padding:14px 0; border-bottom:1px solid var(--line);}
+    .nav-toggle{
+      display:block; background:none; border:1px solid var(--line);
+      padding:6px 10px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+      cursor:pointer; color:var(--panel);
+    }
+  }
+
+  section{max-width:1080px; margin:0 auto; padding:96px 28px;}
+  @media (max-width:720px){ section{padding:64px 20px;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); font-weight:600;
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+
+  h1,h2,h3{font-family:'IBM Plex Sans',sans-serif; margin:0; letter-spacing:-0.01em;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--panel);
+    color:#fff;
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 82% 15%, rgba(200,154,62,0.18), transparent 45%),
+      repeating-linear-gradient(90deg, var(--line-on-panel) 0px, var(--line-on-panel) 1px, transparent 1px, transparent 64px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1080px; margin:0 auto; padding:120px 28px 64px;
+    position:relative;
+  }
+  @media (max-width:720px){ .hero-inner{padding:88px 20px 48px;} }
+
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 4rem);
+    font-weight:700; line-height:1.06; max-width:14ch;
+  }
+  .hero p.role{
+    margin-top:20px; font-size:clamp(1.05rem,2vw,1.3rem);
+    color:rgba(255,255,255,0.72); max-width:46ch; font-weight:400;
+  }
+
+  /* spec strip — signature element, styled like a device datasheet */
+  .spec-strip{
+    margin-top:56px;
+    border-top:1px solid var(--line-on-panel);
+  }
+  .spec-grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  @media (max-width:820px){ .spec-grid{grid-template-columns:repeat(2,1fr);} }
+  .spec{
+    padding:22px 22px 22px 0;
+    border-right:1px solid var(--line-on-panel);
+    border-bottom:1px solid var(--line-on-panel);
+  }
+  .spec:nth-child(4){border-right:none;}
+  @media (max-width:820px){
+    .spec:nth-child(2n){border-right:none;}
+  }
+  .spec-label{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:8px;
+  }
+  .spec-value{font-family:'IBM Plex Mono',monospace; font-size:15px; color:#fff; font-weight:500; line-height:1.4;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:64px;}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr; gap:32px;} }
+  .about-grid p{color:var(--ink); font-size:16px; margin:0 0 16px;}
+  .about-grid p:last-child{margin-bottom:0;}
+  .contact-card{
+    background:var(--paper-raised); border:1px solid var(--line); padding:26px;
+  }
+  .contact-card .row{
+    display:flex; justify-content:space-between; padding:11px 0;
+    border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .contact-card .row:last-child{border-bottom:none;}
+  .contact-card .row span:first-child{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); text-transform:uppercase; letter-spacing:0.08em;}
+  .contact-card .row span:last-child{font-weight:500; text-align:right;}
+  .contact-card a{text-decoration:none; border-bottom:1px solid var(--gold);}
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:40px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem); font-weight:700;}
+
+  /* ---------- TAGS ---------- */
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 48px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; padding:8px 14px;
+    border:1px solid var(--line); color:var(--panel); background:var(--paper-raised);
+  }
+
+  /* ---------- RESEARCH BLOCKS ---------- */
+  .research-block{
+    border-left:2px solid var(--gold);
+    padding:4px 0 4px 24px; margin-bottom:40px;
+  }
+  .research-block:last-child{margin-bottom:0;}
+  .research-block h3{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .research-block p{margin:0 0 10px; color:var(--ink); font-size:15px;}
+  .todo{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--slate);
+    background:var(--paper-raised); border:1px dashed var(--line);
+    padding:10px 14px; margin-top:10px;
+  }
+  .todo b{color:var(--panel);}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub{
+    display:grid; grid-template-columns:56px 1fr; gap:22px;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .pub:first-of-type{border-top:1px solid var(--line);}
+  .pub-num{font-family:'IBM Plex Mono',monospace; font-size:26px; color:var(--gold); font-weight:600;}
+  .pub-status{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.08em; padding:3px 9px;
+    border:1px solid var(--panel); color:var(--panel); margin-bottom:10px;
+  }
+  .pub h3{font-size:17px; font-weight:600; line-height:1.4; margin-bottom:8px;}
+  .pub .area{font-size:13.5px; color:var(--slate);}
+
+  /* ---------- EDUCATION TIMELINE ---------- */
+  .timeline{position:relative; padding-left:28px; margin-bottom:56px;}
+  .timeline::before{content:""; position:absolute; left:4px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .t-item{position:relative; padding-bottom:32px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:""; position:absolute; left:-28px; top:4px;
+    width:9px; height:9px; border-radius:50%; background:var(--gold);
+  }
+  .t-item h3{font-size:16.5px; font-weight:600; margin-bottom:4px;}
+  .t-item .meta{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--slate);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px;}
+  @media (max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-cat .k{font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:10px; display:block;}
+  .skill-cat p{margin:0; font-size:15px;}
+
+  .leadership{margin-top:56px; padding-top:40px; border-top:1px solid var(--line);}
+  .leadership ul{list-style:none; margin:0; padding:0;}
+  .leadership li{padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; display:flex; gap:14px;}
+  .leadership li:last-child{border-bottom:none;}
+  .leadership li::before{content:"—"; color:var(--gold); font-weight:600;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-section{background:var(--panel); color:#fff;}
+  .contact-section .eyebrow{color:var(--gold);}
+  .contact-section h2{color:#fff;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:16px; margin-top:32px;}
+  .clink{
+    font-family:'IBM Plex Mono',monospace; font-size:14px; text-decoration:none; color:#fff;
+    border:1px solid var(--line-on-panel); padding:14px 20px; min-width:220px;
+    transition:border-color .18s ease, background .18s ease;
+  }
+  .clink:hover{border-color:var(--gold); background:rgba(255,255,255,0.04);}
+  .clink .k{display:block; font-size:11px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+
+  footer{
+    max-width:1080px; margin:0 auto; padding:28px; 
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--slate);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-mark">RAN / PORTFOLIO</span>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">MENU</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Electrical &amp; Electronic Engineering</div>
+    <h1>Rabbi Al Nahiyan</h1>
+    <p class="role">Photovoltaic device simulation &amp; machine learning — seeking a funded Master's by Research with a pathway to PhD.</p>
+
+    <div class="spec-strip">
+      <div class="spec-grid">
+        <div class="spec">
+          <div class="spec-label">Publications</div>
+          <div class="spec-value">2 — 1 published, 1 under review (Q1)</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">CGPA</div>
+          <div class="spec-value">3.19 / 4.00</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Primary tool</div>
+          <div class="spec-value">SCAPS-1D + MATLAB</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Seeking</div>
+          <div class="spec-value">Funded MSc by Research → PhD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="eyebrow">About</div>
+  <div class="about-grid">
+    <div>
+      <p>I'm an Electrical and Electronic Engineering graduate from the University of Rajshahi, Bangladesh, with hands-on research experience in perovskite and lead-free solar cell simulation.</p>
+      <p>My undergraduate research combined device-level photovoltaic simulation (SCAPS-1D) with machine learning-based optimization, resulting in one published conference paper and one journal manuscript currently under review in a Q1 journal.</p>
+      <p>I'm now looking to extend this work toward embedded systems for intelligent renewable-energy hardware — and I'm seeking a supervisor whose group works at the intersection of photovoltaics, machine learning, and embedded or power electronics, where I can contribute from day one and grow into an independent researcher.</p>
+    </div>
+    <div class="contact-card">
+      <div class="row"><span>Email</span><span><a href="mailto:ranahiyan@gmail.com">ranahiyan@gmail.com</a></span></div>
+      <div class="row"><span>Phone</span><span>+880 1978-120838</span></div>
+      <div class="row"><span>Based in</span><span>Rajshahi, Bangladesh</span></div>
+      <div class="row"><span>LinkedIn</span><span style="color:var(--slate)">add link</span></div>
+      <div class="row"><span>Scholar</span><span style="color:var(--slate)">add link</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Research</div>
+      <h2>Interests &amp; experience</h2>
+    </div>
+  </div>
+
+  <div class="tags">
+    <span class="tag">Solar Cells &amp; Photovoltaic Systems</span>
+    <span class="tag">Renewable Energy</span>
+    <span class="tag">Machine Learning in Energy Systems</span>
+    <span class="tag">Embedded Systems</span>
+  </div>
+
+  <div class="research-block">
+    <h3>Perovskite &amp; lead-free solar cell simulation</h3>
+    <p>Conducted independent research on solar energy and photovoltaic device systems, focusing on lead-free and perovskite absorber architectures. Performed simulation, optimization, and performance analysis of advanced solar cell structures using SCAPS-1D, then applied machine learning techniques to optimize solar cell performance parameters from the resulting datasets.</p>
+    <div class="todo"><b>Add before publishing:</b> the specific structures tested, key performance metrics achieved, and the ML methods used. This is where a professor looks for technical depth.</div>
+  </div>
+
+  <div class="research-block">
+    <h3>Final-year project — 6-DOF robotic arm on an STM32 microcontroller</h3>
+    <p>Designed and implemented a six-degree-of-freedom robotic arm controlled via an STM32 microcontroller — direct hands-on experience with embedded systems.</p>
+    <div class="todo"><b>Add before publishing:</b> what the arm was built to do, the control approach, and any results or demo. This is your strongest evidence for the embedded-systems direction you want to take next.</div>
+  </div>
+</section>
+
+<section id="publications" class="reveal">
+  <div class="eyebrow">Publications</div>
+  <h2 style="font-size:clamp(1.6rem,3vw,2.1rem); font-weight:700; margin-bottom:36px;">Two papers, one research thread</h2>
+
+  <div class="pub">
+    <div class="pub-num">01</div>
+    <div>
+      <span class="pub-status">Published — conference</span>
+      <h3>Numerical Design of a Lead-Free Double Absorber Solar Cell Exceeding 35% Efficiency: A SCAPS-1D Simulation</h3>
+      <div class="area">Area: Solar Energy · <span style="color:var(--slate)">add conference name, year &amp; link</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-num">02</div>
+    <div>
+      <span class="pub-status">Under review — Q1 journal</span>
+      <h3>Machine Learning-Assisted Optimization of Perovskite Solar Cell Performance Using SCAPS-1D Simulations</h3>
+      <div class="area">Area: Solar Cells / Photovoltaics · <span style="color:var(--slate)">add journal name once accepted</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="eyebrow">Education &amp; skills</div>
+  <h2 style="font-size:clamp(1.6rem,3vw,2.1rem); font-weight:700; margin-bottom:36px;">Academic record</h2>
+
+  <div class="timeline">
+    <div class="t-item">
+      <h3>B.Sc. in Electrical &amp; Electronic Engineering</h3>
+      <div class="meta">University of Rajshahi, Bangladesh — CGPA 3.19 / 4.00</div>
+    </div>
+    <div class="t-item">
+      <h3>Higher Secondary Certificate (HSC)</h3>
+      <div class="meta">2020 — GPA 5.00 / 5.00</div>
+    </div>
+    <div class="t-item">
+      <h3>Secondary School Certificate (SSC)</h3>
+      <div class="meta">2018 — GPA 5.00 / 5.00</div>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <span class="k">Simulation &amp; modeling</span>
+      <p>SCAPS-1D, MATLAB</p>
+    </div>
+    <div class="skill-cat">
+      <span class="k">Programming &amp; data</span>
+      <p>Python, Machine Learning</p>
+    </div>
+    <div class="skill-cat">
+      <span class="k">Domain knowledge</span>
+      <p>Renewable Energy Systems, Photovoltaic Device Physics</p>
+    </div>
+    <div class="skill-cat">
+      <span class="k">Productivity tools</span>
+      <p>Microsoft Word, Excel, PowerPoint</p>
+    </div>
+  </div>
+
+  <div class="leadership">
+    <span class="eyebrow" style="margin-bottom:20px;">Leadership &amp; extracurricular</span>
+    <ul>
+      <li>President, RUSAB (Rajshahi University Student Association of Bhairab)</li>
+      <li>Active volunteer and member, BADHON</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact-section reveal">
+  <div class="eyebrow">Contact</div>
+  <h2 style="font-size:clamp(1.6rem,3vw,2.1rem); font-weight:700; max-width:26ch;">Happy to discuss my research or potential opportunities.</h2>
+  <div class="contact-links">
+    <a class="clink" href="mailto:ranahiyan@gmail.com"><span class="k">Email</span>ranahiyan@gmail.com</a>
+    <a class="clink" href="tel:+8801978120838"><span class="k">Phone</span>+880 1978-120838</a>
+    <a class="clink" href="#"><span class="k">LinkedIn</span>add link</a>
+    <a class="clink" href="#"><span class="k">Google Scholar</span>add link</a>
+  </div>
+</section>
+
+<footer>
+  <span>© Rabbi Al Nahiyan</span>
+  <span>Layout reference — rebuild in Google Sites</span>
+</footer>
+
+<script>
+  // mobile nav toggle
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    links.classList.toggle('open');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ links.classList.remove('open'); });
+  });
+
+  // scroll reveal
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+
+</body>
+</html>
